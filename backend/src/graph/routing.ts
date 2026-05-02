@@ -3,6 +3,7 @@ import { TrialState } from "./state";
 import { SystemMessage, HumanMessage } from "@langchain/core/messages";
 
 export const inputRouter = async (state: TrialState): Promise<string> => {
+  console.log("🔍 [Router] Classifying student intent...");
   const lastMessage = state.messages[state.messages.length - 1];
   
   // If the last message wasn't from the student, we generally route back to the student
@@ -23,8 +24,20 @@ export const inputRouter = async (state: TrialState): Promise<string> => {
     Return ONLY the category word.`
   );
 
-  const response = await llm.invoke([prompt, new HumanMessage(lastMessage.content as string)]);
-  const content = typeof response.content === "string" ? response.content : JSON.stringify(response.content);
+  // Use a timeout to prevent hanging forever
+  const response = await Promise.race([
+    llm.invoke([prompt, new HumanMessage(lastMessage.content as string)]),
+    new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 15000))
+  ]) as any;
+
+  let content = "";
+  if (typeof response.content === "string") {
+    content = response.content;
+  } else if (Array.isArray(response.content)) {
+    const textBlock = response.content.find((block: any) => block.type === "text") as any;
+    content = (textBlock && typeof textBlock.text === "string") ? textBlock.text : JSON.stringify(response.content);
+  }
+  
   const intent = content.trim().toUpperCase();
 
   if (intent.includes("OBJECTION")) {

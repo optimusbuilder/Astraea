@@ -3,6 +3,7 @@ import { SystemMessage, AIMessage, HumanMessage } from "@langchain/core/messages
 import { TrialState } from "../state";
 
 export const witnessNode = async (state: TrialState) => {
+  console.log("🗣️ [Witness] Answering student question...");
   // Initialize the Gemini model
   const llm = new ChatGoogleGenerativeAI({
     model: "gemma-4-26b-a4b-it",
@@ -26,6 +27,9 @@ export const witnessNode = async (state: TrialState) => {
 
   // Call the LLM
   const response = await llm.invoke(messages);
+  
+  // Explicitly set the name for speaker identification in the UI
+  response.name = "witness";
 
   // Return the updated state
   return {

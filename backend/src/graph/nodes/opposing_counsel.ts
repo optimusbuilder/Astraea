@@ -3,6 +3,7 @@ import { SystemMessage, AIMessage } from "@langchain/core/messages";
 import { TrialState } from "../state";
 
 export const opposingCounselNode = async (state: TrialState) => {
+  console.log("🛡️ [Opposing Counsel] Evaluating question for objections...");
   const llm = new ChatGoogleGenerativeAI({
     model: "gemma-4-26b-a4b-it",
     temperature: 0.2, // Low temp for more consistent legal evaluation
@@ -22,7 +23,13 @@ export const opposingCounselNode = async (state: TrialState) => {
 
   const messages = [prompt, ...state.messages];
   const response = await llm.invoke(messages);
-  const responseText = typeof response.content === "string" ? response.content : JSON.stringify(response.content);
+  let responseText = "";
+  if (typeof response.content === "string") {
+    responseText = response.content;
+  } else if (Array.isArray(response.content)) {
+    const textBlock = response.content.find((block: any) => block.type === "text") as any;
+    responseText = (textBlock && typeof textBlock.text === "string") ? textBlock.text : JSON.stringify(response.content);
+  }
 
   if (responseText.trim().toUpperCase() === "PASS") {
     // No objection, do not add a message, just pass execution

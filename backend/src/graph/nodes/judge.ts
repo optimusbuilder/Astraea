@@ -3,6 +3,7 @@ import { SystemMessage, AIMessage } from "@langchain/core/messages";
 import { TrialState } from "../state";
 
 export const judgeNode = async (state: TrialState) => {
+  console.log("⚖️ [Judge] Ruling on objection...");
   const llm = new ChatGoogleGenerativeAI({
     model: "gemma-4-26b-a4b-it",
     temperature: 0.3,
