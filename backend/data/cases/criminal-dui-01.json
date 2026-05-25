@@ -1,0 +1,26 @@
+{
+  "id": "criminal-dui-01",
+  "title": "State v. Nakamura",
+  "defendant": "Kyle Nakamura",
+  "charges": ["DUI Manslaughter", "Leaving the Scene of an Accident"],
+  "category": "Criminal Defense",
+  "difficulty": 3,
+  "witness": {
+    "name": "Officer Patricia Vega",
+    "role": "Arresting Officer",
+    "hiddenMotive": "Vega administered the field sobriety test incorrectly (on an uneven gravel surface instead of flat pavement as required by protocol) and failed to calibrate the breathalyzer within the required 10-day window. She is covering up procedural errors that could invalidate the evidence.",
+    "publicStory": "Officer Vega states she responded to a hit-and-run accident at the intersection of Oak and 5th at 11:42 PM. She located the defendant's vehicle two blocks away with front-end damage. She administered a field sobriety test which the defendant failed, and a breathalyzer reading showed 0.14 BAC, well above the legal limit.",
+    "pressurePoints": [
+      "Ask about the specific surface where the field sobriety test was administered — department protocol requires flat, well-lit pavement, but the arrest location was a gravel parking lot",
+      "Ask about the breathalyzer calibration date — the device's last calibration was 17 days before the arrest, exceeding the 10-day requirement",
+      "Ask about the 23 minutes between arriving at the defendant's vehicle and administering the breathalyzer — what was happening during that gap"
+    ],
+    "priorStatements": [
+      "In her incident report, Vega wrote that she administered the FST 'on the roadway adjacent to the vehicle' — but dash cam footage shows the test was conducted in a gravel lot behind a gas station.",
+      "Vega's body camera footage has a 4-minute gap that she attributed to 'equipment malfunction,' during which the initial interaction with the defendant occurred.",
+      "In her supplemental report, Vega initially wrote the breathalyzer reading as 0.11, which was later corrected to 0.14 with a handwritten amendment."
+    ]
+  },
+  "summary": "Kyle Nakamura, a 26-year-old restaurant manager, is charged with DUI manslaughter after his vehicle allegedly struck a pedestrian, Maria Santos, at the intersection of Oak Street and 5th Avenue. Santos died from her injuries three days later. The prosecution relies on Officer Vega's testimony about the field sobriety test and breathalyzer results. The defense challenges the validity of both tests due to procedural violations and questions whether Nakamura was actually the driver, as he claims he had lent his car to a friend earlier that evening.",
+  "policeReport": "At approximately 11:38 PM, dispatch received multiple 911 calls reporting a vehicle striking a pedestrian at the intersection of Oak Street and 5th Avenue. The vehicle fled the scene heading eastbound. Responding units located a vehicle matching the description — a silver 2019 Honda Accord with significant front-end damage — parked behind the Sunoco station at Oak and 7th, approximately two blocks from the scene.\n\nThe defendant, Kyle Nakamura, was found sitting in the driver's seat. He appeared disoriented and had glassy eyes. Officer Vega administered a field sobriety test, which the defendant failed on the walk-and-turn and one-leg stand components. A breathalyzer test registered 0.14 BAC. The defendant stated he had consumed 'two beers with dinner' approximately three hours earlier. The victim, Maria Santos, age 67, was transported to Regional Medical Center in critical condition."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "criminal-homicide-01",
+  "title": "State v. Castellano",
+  "defendant": "Anthony Castellano",
+  "charges": ["Second-Degree Murder", "Tampering with Evidence"],
+  "category": "Criminal Defense",
+  "difficulty": 5,
+  "witness": {
+    "name": "Dr. Evelyn Marsh",
+    "role": "Forensic Pathologist",
+    "hiddenMotive": "Dr. Marsh rushed the autopsy due to a backlog and made a critical error — she attributed the cause of death to blunt force trauma when the toxicology report (which she received late and did not fully review) showed lethal levels of a prescription medication that could indicate accidental overdose or suicide.",
+    "publicStory": "Dr. Marsh performed the autopsy and concluded the victim, Robert Trent, died from blunt force trauma to the head consistent with being struck by a heavy object. She determined the manner of death was homicide. She states her findings are consistent with the prosecution's theory that the defendant struck the victim during an argument.",
+    "pressurePoints": [
+      "Ask about the toxicology report findings — specifically the lethal blood concentration of zolpidem (Ambien) which she mentioned only in a footnote of her report",
+      "Ask about the timeline of her autopsy versus when she received the full toxicology results — she signed her final report before the tox results were complete",
+      "Ask about the bruising pattern — the injury is on the back of the skull, but the prosecution's theory has the victim facing the defendant during the alleged attack"
+    ],
+    "priorStatements": [
+      "In her preliminary report, Marsh wrote 'cause of death: pending toxicology' — but her final report changed this to 'blunt force trauma' without adequately addressing the toxicology findings.",
+      "During a prior case conference, Marsh told the ADA that the head wound 'could be consistent with a fall,' but this was not included in her written report.",
+      "Marsh's autopsy notes indicate she spent only 45 minutes on the examination — significantly below the 2-4 hour standard for homicide autopsies."
+    ]
+  },
+  "summary": "Anthony Castellano, a 52-year-old construction contractor, is charged with the murder of his business partner, Robert Trent, who was found dead in their shared office. The prosecution alleges Castellano struck Trent during a dispute over embezzled company funds. The defense argues that Trent's death was caused by an accidental overdose of prescription sleep medication, and that the head wound occurred when Trent fell and struck his head on a desk corner while already incapacitated by the drugs. The case hinges on whether the forensic evidence supports homicide or accidental death.",
+  "policeReport": "At 7:15 AM, employees of Castellano-Trent Construction discovered the body of Robert Trent, age 58, in the ground-floor office at 290 Harbor Drive. The victim was found face-down near his desk with a significant wound to the posterior skull. A blood-stained corner of a metal desk was noted at the scene, along with an overturned chair.\n\nDetectives noted signs of a disturbance — scattered papers, a broken coffee mug, and an overturned filing cabinet. The defendant, Anthony Castellano, was the last person known to have been in the office, having been seen entering at approximately 9:30 PM the previous evening. Building security footage shows Castellano leaving at 10:47 PM and does not show anyone else entering or exiting after him. A prescription bottle of zolpidem (Ambien) prescribed to the victim was found on his desk, with several tablets missing."
+}

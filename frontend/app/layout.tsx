@@ -1,25 +1,22 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
+import { Nunito, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { Toaster } from 'sonner'
 import './globals.css'
 
-const cormorant = Cormorant_Garamond({ 
-  subsets: ["latin"],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-cormorant',
-  display: 'swap',
+const nunito = Nunito({ 
+  subsets: ['latin'],
+  variable: '--font-nunito',
 })
 
-const dmSans = DM_Sans({ 
-  subsets: ["latin"],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-dm-sans',
-  display: 'swap',
+const geistMono = Geist_Mono({ 
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
 })
 
 export const metadata: Metadata = {
-  title: 'Astraea | AI-Powered Legal Training Simulator',
-  description: 'Practice courtroom trials, depositions, and client intake against AI agents. A flight simulator for lawyers.',
+  title: 'First Chair - AI Courtroom Trial Simulator',
+  description: 'Master the art of cross-examination with AI-powered courtroom simulations. Practice trial procedures, objections, and witness examination techniques.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -41,8 +38,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0D0D0B',
-  colorScheme: 'dark',
+  themeColor: '#1CB0F6',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 }
 
 export default function RootLayout({
@@ -51,9 +51,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${dmSans.variable} bg-background`}>
-      <body className="font-sans antialiased">
+    <html lang="en" className="bg-[#F7F7F7]">
+      <body className={`${nunito.variable} ${geistMono.variable} font-sans antialiased`}>
         {children}
+        <Toaster position="top-center" richColors />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

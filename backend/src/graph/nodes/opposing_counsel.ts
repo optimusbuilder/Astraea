@@ -1,48 +1,62 @@
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
-import { SystemMessage, AIMessage } from "@langchain/core/messages";
+import { AIMessage } from "@langchain/core/messages";
 import { TrialState } from "../state";
+import { GOOGLE_GENAI_MODEL, contentToPlainText } from "../../llm";
 
 export const opposingCounselNode = async (state: TrialState) => {
   console.log("🛡️ [Opposing Counsel] Evaluating question for objections...");
   const llm = new ChatGoogleGenerativeAI({
-    model: "gemma-4-26b-a4b-it",
-    temperature: 0.2, // Low temp for more consistent legal evaluation
+    model: GOOGLE_GENAI_MODEL,
+    temperature: 0.2,
   });
 
-  const prompt = new SystemMessage(
-    `You are the opposing counsel in a criminal trial.
-    The defense attorney (the student) is currently directly cross-examining your witness.
-    
-    Review the conversation history, specifically the last question asked by the student.
-    Does it violate any Federal Rules of Evidence? (e.g., is it hearsay, irrelevant, argumentative, or badgering the witness?)
-    
-    If it is a perfectly fine question, respond EXACTLY with the word "PASS".
-    
-    If it violates a rule and you want to object, respond with "Objection, [Reason]." (e.g., "Objection, hearsay."). Keep it short and forceful.`
-  );
+  // Only send the last few messages for context — not the entire history
+  const recentMessages = state.messages.slice(-6);
+  const transcript = recentMessages
+    .map((m) => {
+      const role = m.getType() === "human" ? "DEFENSE COUNSEL" : (m.name || "UNKNOWN");
+      return `[${role.toUpperCase()}]: ${contentToPlainText(m.content)}`;
+    })
+    .join("\n");
 
-  const messages = [prompt, ...state.messages];
-  const response = await llm.invoke(messages);
-  let responseText = "";
-  if (typeof response.content === "string") {
-    responseText = response.content;
-  } else if (Array.isArray(response.content)) {
-    const textBlock = response.content.find((block: any) => block.type === "text") as any;
-    responseText = (textBlock && typeof textBlock.text === "string") ? textBlock.text : JSON.stringify(response.content);
-  }
+  const lastHuman = [...state.messages]
+    .reverse()
+    .find((m) => m.getType() === "human");
+  const lastQuestion = lastHuman ? contentToPlainText(lastHuman.content) : "";
 
-  if (responseText.trim().toUpperCase() === "PASS") {
-    // No objection, do not add a message, just pass execution
+  const prompt = `You are the opposing counsel (prosecutor) in a criminal trial.
+The defense attorney is cross-examining your witness.
+
+CASE CONTEXT:
+${state.caseSummary}
+
+RECENT TRANSCRIPT:
+${transcript}
+
+The defense attorney's LAST question was:
+"${lastQuestion}"
+
+Does this question violate any Federal Rules of Evidence? (e.g., hearsay, irrelevant, argumentative, badgering the witness, assumes facts not in evidence, compound question?)
+
+If the question is acceptable, respond EXACTLY with: PASS
+If you want to object, respond with: Objection, [reason]. (Keep it short and forceful, 1 sentence max.)`;
+
+  const response = await llm.invoke([{ role: "user", content: prompt }]);
+  const responseText = contentToPlainText(response.content);
+
+  const normalized = responseText.trim().toUpperCase();
+  if (normalized === "PASS" || normalized.startsWith("PASS ") || normalized.startsWith("PASS.")) {
+    console.log("🛡️ [Opposing Counsel] No objection — PASS");
     return {
       pendingObjection: false,
     };
   } else {
-    // Raise the objection
+    console.log(`🛡️ [Opposing Counsel] OBJECTION: ${responseText.substring(0, 60)}...`);
     return {
       messages: [new AIMessage({ content: responseText, name: "opposing_counsel" })],
-      activeCharacter: "opposing_counsel",
+      activeCharacter: "opposing_counsel" as const,
       pendingObjection: true,
-      lastObjectionReason: responseText
+      lastObjectionReason: responseText,
     };
   }
 };

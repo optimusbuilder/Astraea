@@ -3,41 +3,38 @@ import { TrialStateAnnotation, TrialState } from "./state";
 import { witnessNode } from "./nodes/witness";
 import { opposingCounselNode } from "./nodes/opposing_counsel";
 import { judgeNode } from "./nodes/judge";
+import { evaluatorNode } from "./nodes/evaluator";
 import { inputRouter } from "./routing";
 
-// Initialize the graph
 const workflow = new StateGraph(TrialStateAnnotation)
   .addNode("witness", witnessNode)
   .addNode("opposing_counsel", opposingCounselNode)
-  .addNode("judge", judgeNode);
+  .addNode("judge", judgeNode)
+  .addNode("evaluator", evaluatorNode);
 
-// Define Conditional Edges
-
-// 1. After Student speaks (START), where do we go?
+// 1. After Student speaks (START), classify intent
 workflow.addConditionalEdges(START, inputRouter);
 
-// 2. After Opposing Counsel evaluates the question:
-// If they objected, go to judge. Otherwise, let the witness answer.
+// 2. After Opposing Counsel: objected → judge, otherwise → witness
 workflow.addConditionalEdges("opposing_counsel", (state: TrialState) => {
-  if (state.pendingObjection) {
-    return "judge";
-  }
-  return "witness";
+  return state.pendingObjection ? "judge" : "witness";
 });
 
-// 3. After the Judge rules:
-// If sustained, the question is struck. We end, and the student must ask a new one.
-// If overruled, the question stands. The witness must answer.
+// 3. After Judge rules: parse structured ruling from systemFeedback
 workflow.addConditionalEdges("judge", (state: TrialState) => {
-  const lastMsg = state.messages[state.messages.length - 1];
-  const content = lastMsg.content as string;
-  if (content.toUpperCase().includes("SUSTAINED")) {
-    return END;
+  try {
+    const feedback = JSON.parse(state.systemFeedback || "{}");
+    if (feedback.ruling === "sustained") return "evaluator";
+  } catch {
+    if (state.systemFeedback === "sustained") return "evaluator";
   }
   return "witness";
 });
 
-// 4. After the witness answers, the turn ends.
-workflow.addEdge("witness", END);
+// 4. Witness → evaluator
+workflow.addEdge("witness", "evaluator");
+
+// 5. Evaluator → end
+workflow.addEdge("evaluator", END);
 
 export const app = workflow.compile();

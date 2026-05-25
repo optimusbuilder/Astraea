@@ -1,0 +1,26 @@
+{
+  "id": "criminal-burglary-01",
+  "title": "State v. Reynolds",
+  "defendant": "Marcus Reynolds",
+  "charges": ["Commercial Burglary", "Vandalism"],
+  "category": "Criminal Defense",
+  "difficulty": 2,
+  "witness": {
+    "name": "David Miller",
+    "role": "Security Guard",
+    "hiddenMotive": "Miller was sleeping on the job and fabricated details about directly seeing the defendant to cover up his negligence.",
+    "publicStory": "Miller claims he was conducting his regular patrol at 2 AM when he saw the defendant prying open the rear service door. He says the loading dock lights were fully operational, giving him a clear view from approximately 50 feet away.",
+    "pressurePoints": [
+      "Ask about the exact lighting conditions in the parking lot — the loading dock lights were actually broken for two weeks before the incident",
+      "Ask about the time discrepancy — his initial police statement said 2:45 AM but he now claims 2:00 AM",
+      "Ask about the security camera footage that conveniently 'malfunctioned' that night"
+    ],
+    "priorStatements": [
+      "In his initial police statement, Miller said he 'heard a loud crash around 2:45 AM and went to investigate,' not that he saw anyone at 2:00 AM.",
+      "Miller told his supervisor the next morning that he 'heard a noise and went to check' — no mention of seeing anyone directly.",
+      "In his written incident report filed that night, Miller noted the loading dock area was 'poorly lit due to ongoing maintenance.'"
+    ]
+  },
+  "summary": "Marcus Reynolds, a 34-year-old former employee of TechVault Warehouse, is accused of breaking into his former employer's facility and causing significant property damage. The prosecution's case relies heavily on the eyewitness testimony of night security guard David Miller, who claims he saw Reynolds at the scene. The defense argues that Miller's identification is unreliable and that Reynolds was home asleep during the alleged break-in.",
+  "policeReport": "At approximately 2:47 AM, officers responded to a silent alarm triggered at TechVault Warehouse, 4200 Industrial Boulevard. Upon arrival, officers discovered the rear service door had been forced open with a pry bar. Approximately $15,000 worth of electronics were found staged near the door but not removed from the premises.\n\nSecurity guard David Miller, who was on duty that night, identified the defendant Marcus Reynolds from a photo lineup conducted the following day. Miller stated he recognized Reynolds as a former employee. The defendant was located at his residence at 6:30 AM and denied any involvement. No physical evidence (fingerprints, DNA) was recovered from the scene."
+}

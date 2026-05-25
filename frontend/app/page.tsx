@@ -1,37 +1,29 @@
 "use client"
 
-import { AnimatePresence, motion } from "framer-motion"
-import { AppProvider, useApp } from "@/lib/app-context"
-import { CaseBriefingScreen } from "@/components/screens/case-briefing"
-import { CourtroomScreen } from "@/components/screens/courtroom"
-import { DebriefScreen } from "@/components/screens/debrief"
+import { AppProvider, useApp } from '@/lib/app-context'
+import { HomeScreen } from '@/components/screens/home-screen'
+import { CourtroomScreen } from '@/components/screens/courtroom-screen'
+import { DebriefScreen } from '@/components/screens/debrief-screen'
 
-function ScreenRouter() {
-  const { state } = useApp()
-  
-  return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={state.screen}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        {state.screen === "briefing" && <CaseBriefingScreen />}
-        {state.screen === "courtroom" && <CourtroomScreen />}
-        {state.screen === "debrief" && <DebriefScreen />}
-      </motion.div>
-    </AnimatePresence>
-  )
+function AppContent() {
+  const { screen } = useApp()
+
+  switch (screen) {
+    case 'home':
+      return <HomeScreen />
+    case 'courtroom':
+      return <CourtroomScreen />
+    case 'debrief':
+      return <DebriefScreen />
+    default:
+      return <HomeScreen />
+  }
 }
 
-export default function AstraeaApp() {
+export default function Page() {
   return (
     <AppProvider>
-      <main className="min-h-screen bg-background">
-        <ScreenRouter />
-      </main>
+      <AppContent />
     </AppProvider>
   )
 }

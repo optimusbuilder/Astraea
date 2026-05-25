@@ -1,0 +1,26 @@
+{
+  "id": "criminal-fraud-01",
+  "title": "State v. Whitmore",
+  "defendant": "Elena Whitmore",
+  "charges": ["Wire Fraud", "Identity Theft", "Money Laundering"],
+  "category": "White Collar Crime",
+  "difficulty": 4,
+  "witness": {
+    "name": "James Park",
+    "role": "Senior IT Administrator at Meridian Financial",
+    "hiddenMotive": "Park actually helped Whitmore gain access to the financial systems by sharing his admin credentials in exchange for a cut of the proceeds. He is testifying against her to secure his own immunity deal.",
+    "publicStory": "Park claims he discovered unauthorized transactions in the company's wire transfer system during a routine audit. He says he traced the access logs back to Whitmore's workstation and immediately reported it to compliance. He insists he had no prior knowledge of the scheme.",
+    "pressurePoints": [
+      "Ask why his admin credentials were used for 6 of the 12 unauthorized transfers — his login was active during transactions he claims to know nothing about",
+      "Ask about his recent purchase of a $85,000 boat two months after the fraud period — suspicious for someone earning $78,000 annually",
+      "Ask about the text messages between him and Whitmore that were deleted from his phone but recovered by forensics"
+    ],
+    "priorStatements": [
+      "In his initial interview with company investigators, Park said he first noticed irregularities 'about a month ago' — but the fraud had been ongoing for seven months, raising questions about his monitoring.",
+      "Park told the FBI he 'never shared credentials with anyone,' but the company's access logs show his credentials being used from two different IP addresses simultaneously on multiple occasions.",
+      "In his immunity proffer, Park admitted to 'occasional lapses in security protocol' but denied any financial benefit — contradicting bank records showing unexplained deposits."
+    ]
+  },
+  "summary": "Elena Whitmore, a 41-year-old former accounts manager at Meridian Financial Services, is charged with orchestrating a wire fraud scheme that siphoned $2.3 million from client escrow accounts over seven months. The prosecution's star witness is James Park, the IT administrator who allegedly discovered the fraud. The defense argues that Park was the actual architect of the scheme and is framing Whitmore to protect himself under an immunity agreement.",
+  "policeReport": "The FBI Financial Crimes Unit initiated an investigation following a referral from Meridian Financial's compliance department. Internal audit identified 12 unauthorized wire transfers totaling $2,347,000 from client escrow accounts to offshore entities registered in the Cayman Islands and Cyprus.\n\nDigital forensics traced the majority of access events to the defendant's workstation and VPN connection. However, investigators noted that several transfers were initiated using administrative-level credentials belonging to IT staff. The defendant was arrested at her residence and denied knowledge of the transfers, stating she believed she was processing legitimate client requests. Financial analysis of the defendant's personal accounts did not reveal significant unexplained wealth."
+}

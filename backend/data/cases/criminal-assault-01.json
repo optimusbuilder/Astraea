@@ -1,0 +1,26 @@
+{
+  "id": "criminal-assault-01",
+  "title": "State v. Okonkwo",
+  "defendant": "Chidi Okonkwo",
+  "charges": ["Aggravated Assault", "Reckless Endangerment"],
+  "category": "Criminal Defense",
+  "difficulty": 3,
+  "witness": {
+    "name": "Rachel Simmons",
+    "role": "Bar Patron and Alleged Victim's Friend",
+    "hiddenMotive": "Simmons instigated the confrontation by throwing a drink at the defendant first, but she omitted this from her statement to protect her friend's civil lawsuit against Okonkwo.",
+    "publicStory": "Simmons claims she was sitting at a booth with the alleged victim when the defendant approached unprovoked, began shouting racial slurs, and then struck the victim with a beer bottle. She says she tried to intervene but was pushed aside.",
+    "pressurePoints": [
+      "Ask about who initiated physical contact first — bar security footage shows her friend grabbing the defendant's arm before any punch was thrown",
+      "Ask about the drink she threw — multiple witnesses saw her throw a cocktail in the defendant's face moments before the altercation",
+      "Ask about her financial interest — she is listed as a co-plaintiff in a pending civil suit seeking $200,000 in damages"
+    ],
+    "priorStatements": [
+      "In her 911 call, Simmons said 'they're fighting' — using plural language suggesting mutual combat, not a one-sided attack.",
+      "She told the responding officer that 'things escalated quickly after words were exchanged,' implying a verbal confrontation preceded any physical contact.",
+      "In her written statement two days later, she added the detail about racial slurs for the first time — no other witness corroborated this claim."
+    ]
+  },
+  "summary": "Chidi Okonkwo, a 28-year-old software engineer, is charged with aggravated assault after an altercation at The Brass Rail bar. The prosecution alleges Okonkwo attacked the victim, Tyler Brennan, without provocation, striking him with a beer bottle and causing a concussion and facial lacerations. The defense contends this was mutual combat initiated by Brennan and his friends, and that Okonkwo acted in self-defense after being physically grabbed and having a drink thrown in his face.",
+  "policeReport": "Officers responded to a disturbance call at The Brass Rail, 1847 Commerce Street, at approximately 11:20 PM. Upon arrival, they found Tyler Brennan receiving first aid for a laceration above his left eye and a possible concussion. Several witnesses identified the defendant, Chidi Okonkwo, who was detained at the scene.\n\nBrennan was transported to St. Mary's Medical Center. A broken beer bottle consistent with the weapon was recovered from the floor near the booth. Bar security cameras captured portions of the incident, though the initial moments of the confrontation occurred in a blind spot. The defendant stated he was acting in self-defense after being 'jumped by three guys.' He had visible bruising on his arms and a split lip."
+}

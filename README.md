@@ -1,73 +1,101 @@
-# React + TypeScript + Vite
+# ⚖️ First Chair — AI-Powered Legal Training Simulator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> *A flight simulator for lawyers.* Practice courtroom trials against AI agents powered by Gemma 4, with real-time voice interaction and annotated session replays.
 
-Currently, two official plugins are available:
+## What Is First Chair?
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+First Chair lets law students and newly graduated lawyers practice high-stakes legal interactions before they face real clients, real witnesses, and real judges. It simulates full courtroom trials powered by Gemma 4 via Google AI Studio.
 
-## React Compiler
+**The problem it solves:** Law school teaches doctrine, not performance. Moot court happens twice a year. Real trial experience as a junior associate is almost never. First Chair closes that gap.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Architecture
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+┌─────────────────────────────────────────────┐
+│              Next.js Frontend               │
+│   Case Briefing → Courtroom → Debrief       │
+│   Voice I/O via Web Speech API              │
+└─────────────────┬───────────────────────────┘
+                  │ REST API
+┌─────────────────┴───────────────────────────┐
+│          Express + LangGraph Backend         │
+│                                              │
+│   ┌──────────┐  ┌──────────┐  ┌──────────┐  │
+│   │  Judge    │  │ Witness  │  │ Opposing │  │
+│   │  Agent    │  │  Agent   │  │ Counsel  │  │
+│   └──────────┘  └──────────┘  └──────────┘  │
+│              Gemma 4 26B (AI Studio)         │
+└──────────────────────────────────────────────┘
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Frontend:** Next.js 16 + React 19 + Tailwind CSS 4 + Framer Motion + shadcn/ui
+- **Backend:** Express 5 + LangGraph.js state machine + Gemma 4 via `@langchain/google-genai`
+- **Voice:** Web Speech API (STT) + Web Speech Synthesis (TTS) — zero external dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Quick Start
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prerequisites
+- Node.js 20+
+- A [Google AI Studio](https://aistudio.google.com/) API key
+
+### Setup
+
+```bash
+# Clone and install
+git clone <repo-url> && cd Astraea
+npm run install:all
+
+# Add your API key
+echo 'GOOGLE_API_KEY="your-key-here"' > .env
+
+# Start both frontend and backend
+npm run dev
 ```
+
+- **Frontend:** http://localhost:3000
+- **Backend:** http://localhost:3001
+
+## Project Structure
+
+```
+Astraea/
+├── backend/               # Express + LangGraph server
+│   └── src/
+│       ├── server.ts      # API routes (/api/generate-case, /api/chat, /api/health)
+│       ├── llm.ts         # Model config & content helpers
+│       └── graph/         # LangGraph courtroom state machine
+│           ├── index.ts   # Graph compilation & edge routing
+│           ├── state.ts   # TrialStateAnnotation (messages, characters, objections)
+│           ├── routing.ts # Intent classifier (question vs objection)
+│           └── nodes/     # Agent implementations
+│               ├── judge.ts             # Rules on objections (FRE)
+│               ├── opposing_counsel.ts  # Evaluates questions for objections
+│               └── witness.ts           # Answers cross-examination in character
+├── frontend/              # Next.js 16 app
+│   ├── app/               # Pages & layout
+│   ├── components/
+│   │   ├── screens/       # Case Briefing, Courtroom, Debrief
+│   │   └── ui/            # shadcn/ui components
+│   ├── hooks/             # Speech recognition hook
+│   └── lib/               # App context, TTS, utilities
+├── description.md         # Full project specification
+└── package.json           # Root orchestration scripts
+```
+
+## API Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/health` | Server status + model config |
+| `GET` | `/api/generate-case` | Generate a new trial scenario via LLM (with fallback) |
+| `POST` | `/api/chat` | Send student message, receive AI agent response |
+
+## Hackathon Context
+
+- **Competition:** Gemma 4 Impact Challenge (Kaggle)
+- **Track:** Future of Education
+- **Deadline:** May 18, 2026
+
+## License
+
+MIT
